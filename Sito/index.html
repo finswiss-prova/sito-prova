@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equity Research Archive — processo, dossier, decisioni</title>
+<meta name="description" content="Archivio di ricerca fondamentale e registro delle decisioni di investimento. Processo documentato, dossier integrali, decisioni datate e falsificabili.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F3EF; --card:#FBFCFA; --ink:#121815; --ink-2:#4B564F; --ink-3:#77817A;
+  --rule:#D4D9CF; --rule-soft:#E4E8E0;
+  --green:#1C3B31; --green-soft:#E2EAE3;
+  --oxide:#8A3226; --oxide-soft:#F2E4E1;
+  --amber:#7E6114; --amber-soft:#F0EAD8;
+  --serif:"Source Serif 4",Georgia,serif;
+  --sans:"Archivo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --maxw:1140px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;letter-spacing:-.012em}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-2)}
+.small{font-size:14.5px}
+.tiny{font-size:13px;color:var(--ink-2)}
+
+/* ---------- chrome ---------- */
+header.top{position:sticky;top:0;z-index:50;background:rgba(241,243,239,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.topin{max-width:var(--maxw);margin:0 auto;padding:14px 28px;display:flex;align-items:baseline;gap:28px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.brand span{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);display:block;margin-top:2px}
+nav.main{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto}
+nav.main a{font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.04em;text-decoration:none;color:var(--ink-2);padding-bottom:3px;border-bottom:2px solid transparent}
+nav.main a:hover{color:var(--ink)}
+nav.main a.on{color:var(--green);border-bottom-color:var(--green)}
+main{min-height:70vh}
+section.page{display:none;padding:56px 0 80px}
+section.page.on{display:block}
+
+/* ---------- hero ---------- */
+.hero{border-bottom:1px solid var(--rule);padding-bottom:44px;margin-bottom:44px}
+.hero h1{font-size:clamp(34px,5vw,54px);max-width:19ch;margin:18px 0 0}
+.hero .lede{font-size:19px;max-width:62ch;margin:22px 0 0;color:var(--ink-2)}
+.stamp{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--green);color:var(--green);padding:6px 12px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.stamp.red{border-color:var(--oxide);color:var(--oxide)}
+.stamp.amber{border-color:var(--amber);color:var(--amber)}
+.stamp.grey{border-color:var(--ink-3);color:var(--ink-2)}
+
+/* ---------- ledger figures ---------- */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));border-top:1px solid var(--ink);margin-top:40px}
+.fig{padding:18px 20px 20px 0;border-right:1px solid var(--rule-soft)}
+.fig:last-child{border-right:0}
+.fig .n{font-family:var(--mono);font-size:30px;font-weight:500;letter-spacing:-.03em;display:block}
+.fig .l{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-top:4px;display:block}
+.fig.zero .n{color:var(--oxide)}
+
+/* ---------- blocks ---------- */
+.block{margin:64px 0 0}
+.block > h2{font-size:26px;margin-bottom:6px}
+.block > .sub{color:var(--ink-2);max-width:66ch;margin:0 0 26px}
+.rulehead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:22px}
+.rulehead h2{font-size:24px}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+
+.card{background:var(--card);border:1px solid var(--rule);padding:22px}
+.card h3{font-size:20px}
+.card.click{cursor:pointer;transition:border-color .15s,transform .15s}
+.card.click:hover{border-color:var(--green);transform:translateY(-2px)}
+
+/* ---------- price/value scale : signature element ---------- */
+.scale{margin:18px 0 6px}
+.scale .track{position:relative;height:34px;border-bottom:1px solid var(--ink);margin-bottom:26px}
+.scale .band{position:absolute;top:12px;height:10px;background:var(--green-soft);border-left:1px solid var(--green);border-right:1px solid var(--green)}
+.scale .mk{position:absolute;top:0;height:22px;width:1px;background:var(--ink-3)}
+.scale .mk.fv{background:var(--ink);width:1.5px}
+.scale .mk.entry{background:var(--green);width:1.5px}
+.scale .mk .lab{position:absolute;top:24px;transform:translateX(-50%);white-space:nowrap;font-family:var(--mono);font-size:10.5px;color:var(--ink-2)}
+.scale .mk .lab b{display:block;font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.scale .px{position:absolute;top:9px;width:15px;height:15px;border-radius:50%;background:var(--oxide);transform:translateX(-50%);border:2.5px solid var(--card)}
+.scale .px.ok{background:var(--green)}
+.scale .pxlab{position:absolute;bottom:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;font-family:var(--mono);font-size:11px;font-weight:500}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:11px 12px 11px 0;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;padding-right:0}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--card)}
+.tag{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border:1px solid var(--rule);color:var(--ink-2);white-space:nowrap;display:inline-block}
+button.tag{cursor:pointer;background:none;font-family:var(--sans)}
+button.tag.on{border-color:var(--green);color:var(--green);background:var(--green-soft)}
+.tag.g{border-color:var(--green);color:var(--green);background:var(--green-soft)}
+.tag.r{border-color:var(--oxide);color:var(--oxide);background:var(--oxide-soft)}
+.tag.a{border-color:var(--amber);color:var(--amber);background:var(--amber-soft)}
+
+/* ---------- decision ledger : signature element ---------- */
+.ledger{border-left:2px solid var(--ink);padding-left:0;margin-top:26px}
+.entry{position:relative;padding:0 0 40px 30px}
+.entry::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;background:var(--paper);border:2px solid var(--ink);border-radius:50%}
+.entry.no::before{border-color:var(--oxide)}
+.entry .date{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);letter-spacing:.02em}
+.entry h3{font-size:21px;margin:4px 0 8px}
+.pred{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--green);padding:16px 18px;margin-top:14px}
+.pred .h{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pred p{margin:8px 0 0;font-size:15px}
+
+/* ---------- process flow ---------- */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:24px}
+.step{background:var(--card);padding:16px 16px 18px}
+.step .k{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.step .t{font-family:var(--serif);font-weight:600;font-size:16px;margin:4px 0 4px}
+.step .d{font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.step.gate{background:var(--green-soft)}
+
+/* ---------- empty state ---------- */
+.empty{border:1px dashed var(--ink-3);background:var(--card);padding:34px 30px;text-align:left}
+.empty h3{font-size:22px;margin-bottom:8px}
+.empty p{max-width:64ch;color:var(--ink-2);margin:0 0 12px}
+
+/* ---------- memo detail ---------- */
+.memohead{border-bottom:1px solid var(--ink);padding-bottom:22px;margin-bottom:26px}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:34px 0 26px}
+.tabs button{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.05em;background:none;border:0;border-bottom:2px solid transparent;padding:9px 14px;cursor:pointer;color:var(--ink-2)}
+.tabs button.on{color:var(--green);border-bottom-color:var(--green)}
+.tabpane{display:none}
+.tabpane.on{display:block}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;font-size:15px}
+.kv dt{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);padding-top:4px}
+.kv dd{margin:0;font-family:var(--mono);font-size:14px}
+.back{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.05em;color:var(--ink-2);background:none;border:0;cursor:pointer;padding:0;margin-bottom:18px}
+.back:hover{color:var(--green)}
+
+/* scenario bars */
+.scen{display:grid;gap:8px;margin-top:14px}
+.scenrow{display:grid;grid-template-columns:88px 1fr 92px;gap:14px;align-items:center;font-size:14px}
+.scenbar{height:20px;background:var(--rule-soft);position:relative}
+.scenbar i{position:absolute;left:0;top:0;bottom:0;background:var(--green);opacity:.85}
+.scenrow .w{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);text-align:right}
+
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:var(--card);background:var(--green);border:1.5px solid var(--green);padding:11px 18px;transition:background .15s}
+.btn:hover{background:#142b24}
+.btn.ghost{background:none;color:var(--green)}
+.btn.ghost:hover{background:var(--green-soft)}
+.btn[aria-disabled="true"]{background:none;border-color:var(--rule);color:var(--ink-3);cursor:not-allowed}
+.placeholder{display:inline-block;font-family:var(--mono);font-size:12.5px;background:var(--amber-soft);border:1px dashed var(--amber);color:var(--amber);padding:1px 7px}
+
+footer{border-top:1px solid var(--ink);margin-top:80px;padding:34px 0 60px;font-size:13.5px;color:var(--ink-2)}
+footer strong{color:var(--ink)}
+.disc{max-width:74ch}
+.disc li{margin-bottom:6px}
+
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+@media(max-width:640px){
+  body{font-size:16px}
+  .fig{border-right:0;border-bottom:1px solid var(--rule-soft)}
+  .scenrow{grid-template-columns:74px 1fr 78px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="#/">[Nome Cognome]<span data-k="brand.sub">Equity research · value · long-only</span></a>
+    <nav class="main" id="nav">
+      <a href="#/" data-k="nav.home">Sintesi</a>
+      <a href="#/metodo" data-k="nav.method">Metodo</a>
+      <a href="#/ricerca" data-k="nav.research">Ricerca</a>
+      <a href="#/decisioni" data-k="nav.decisions">Decisioni</a>
+      <a href="#/regime" data-k="nav.regime">Regime</a>
+      <a href="#/note" data-k="nav.notes">Note</a>
+      <a href="#/portafoglio" data-k="nav.portfolio">Portafoglio</a>
+      <a href="#/watchlist" data-k="nav.watchlist">Watchlist</a>
+      <a href="#/profilo" data-k="nav.profile">Profilo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page" id="p-home">
+  <div class="wrap">
+    <div class="hero">
+      <span class="eyebrow" data-k="home.eyebrow"></span>
+      <h1 data-k="home.h1"></h1>
+      <p class="lede" data-k="home.lede"></p>
+      <div class="figs" id="homefigs"></div>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="home.theses"></h2><span class="tiny" data-k="home.theses.sub"></span></div>
+      <div class="grid2" id="homedossier"></div>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="home.why"></h2><span class="tiny" data-k="home.asof"></span></div>
+      <div class="grid3">
+        <div class="card">
+          <span class="eyebrow" data-k="home.regime.k"></span>
+          <h3 style="margin:8px 0 8px" data-k="home.regime.h"></h3>
+          <p class="small muted" style="margin:0" data-k="home.regime.p"></p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Adobe</span>
+          <h3 style="margin:8px 0 8px" data-k="home.adbe.h"></h3>
+          <p class="small muted" style="margin:0" data-k="home.adbe.p"></p>
+        </div>
+        <div class="card">
+          <span class="eyebrow">Copart</span>
+          <h3 style="margin:8px 0 8px" data-k="home.cprt.h"></h3>
+          <p class="small muted" style="margin:0" data-k="home.cprt.p"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="home.read3"></h2></div>
+      <div class="grid3">
+        <div class="card click" onclick="go('#/metodo')"><span class="eyebrow">01 · Metodo</span><h3 style="margin:8px 0 6px" data-k="home.c1.h"></h3><p class="small muted" style="margin:0" data-k="home.c1.p"></p></div>
+        <div class="card click" onclick="go('#/ricerca')"><span class="eyebrow">02 · Ricerca</span><h3 style="margin:8px 0 6px" data-k="home.c2.h"></h3><p class="small muted" style="margin:0" data-k="home.c2.p"></p></div>
+        <div class="card click" onclick="go('#/decisioni')"><span class="eyebrow">03 · Decisioni</span><h3 style="margin:8px 0 6px" data-k="home.c3.h"></h3><p class="small muted" style="margin:0" data-k="home.c3.p"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METODO ============ -->
+<section class="page" id="p-metodo">
+  <div class="wrap">
+    <span class="eyebrow" data-k="m.eyebrow"></span>
+    <h1 style="font-size:38px;max-width:22ch;margin:14px 0 0" data-k="m.h1"></h1>
+    <p class="lede" style="font-size:18px;max-width:66ch;color:var(--ink-2)" data-k="m.lede"></p>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="m.funnel"></h2><span class="tiny" data-k="m.funnel.sub"></span></div>
+      <div class="flow" id="flow"></div>
+      <p class="tiny" style="margin-top:14px" data-k="m.funnel.note"></p>
+    </div>
+
+    <div class="block grid2">
+      <div>
+        <div class="rulehead"><h2 data-k="m.quality"></h2><span class="tiny" data-k="m.quality.sub"></span></div>
+        <table><tbody id="quality"></tbody></table>
+      </div>
+      <div>
+        <div class="rulehead"><h2 data-k="m.constraints"></h2><span class="tiny" data-k="m.constraints.sub"></span></div>
+        <table><tbody id="constraints"></tbody></table>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="m.ladder"></h2></div>
+      <div class="grid2">
+        <div class="card">
+          <span class="eyebrow" data-k="m.ladder.k"></span>
+          <p class="small" style="margin:10px 0 0" data-k="m.ladder.p1"></p>
+          <p class="small muted" style="margin:12px 0 0" data-k="m.ladder.p2"></p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" data-k="m.sell.k"></span>
+          <p class="small" style="margin:10px 0 0" data-k="m.sell.p1"></p>
+          <p class="small muted" style="margin:12px 0 0" data-k="m.sell.p2"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="m.clause"></h2><span class="tiny" data-k="m.clause.sub"></span></div>
+      <div class="card" style="border-left:3px solid var(--oxide)">
+        <p style="margin:0;max-width:72ch" data-k="m.clause.p"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RICERCA ============ -->
+<section class="page" id="p-ricerca">
+  <div class="wrap">
+    <span class="eyebrow" data-k="r.eyebrow"></span>
+    <h1 style="font-size:38px;margin:14px 0 6px" data-k="r.h1"></h1>
+    <p class="lede" style="font-size:17px;max-width:68ch;color:var(--ink-2)" data-k="r.lede"></p>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="r.dossiers"></h2><span class="tiny" data-k="r.dossiers.sub"></span></div>
+      <div class="grid2" id="dossierlist"></div>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="r.memos"></h2><span class="tiny" data-k="r.memos.sub"></span></div>
+      <p class="tiny" style="margin:-12px 0 18px" data-k="r.memos.note"></p>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th data-k="th.ticker"></th><th data-k="th.company"></th><th data-k="th.thesis"></th><th class="num" data-k="th.fv"></th><th class="num" data-k="th.wake"></th><th class="num" data-k="th.price"></th><th class="num" data-k="th.dist"></th><th data-k="th.state"></th></tr></thead>
+        <tbody id="memolist"></tbody>
+      </table></div>
+    </div>
+
+    <div class="block grid2">
+      <div>
+        <div class="rulehead"><h2 data-k="r.toohard"></h2><span class="tiny" data-k="r.toohard.sub"></span></div>
+        <table><tbody id="toohard"></tbody></table>
+        <p class="tiny" style="margin-top:12px" data-k="r.toohard.note"></p>
+      </div>
+      <div>
+        <div class="rulehead"><h2 data-k="r.rejects"></h2><span class="tiny" data-k="r.rejects.sub"></span></div>
+        <div id="scarti"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEMO DETAIL ============ -->
+<section class="page" id="p-memo">
+  <div class="wrap"><div id="memodetail"></div></div>
+</section>
+
+<!-- ============ DECISIONI ============ -->
+<section class="page" id="p-decisioni">
+  <div class="wrap">
+    <span class="eyebrow" data-k="d.eyebrow"></span>
+    <h1 style="font-size:38px;margin:14px 0 6px" data-k="d.h1"></h1>
+    <p class="lede" style="font-size:17px;max-width:70ch;color:var(--ink-2)" data-k="d.lede"></p>
+    <div class="ledger" id="ledger"></div>
+  </div>
+</section>
+
+<!-- ============ PORTAFOGLIO ============ -->
+<section class="page" id="p-portafoglio">
+  <div class="wrap">
+    <span class="eyebrow" data-k="p.eyebrow"></span>
+    <h1 style="font-size:38px;margin:14px 0 6px" data-k="p.h1"></h1>
+    <div class="figs" style="margin-top:28px" id="pffigs"></div>
+
+    <div class="block">
+      <div class="empty">
+        <h3 data-k="p.empty.h"></h3>
+        <p data-k="p.empty.p1"></p>
+        <p data-k="p.empty.p2"></p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="p.wait"></h2><span class="tiny" data-k="p.wait.sub"></span></div>
+      <p class="tiny" style="margin:-12px 0 18px;max-width:74ch" data-k="p.wait.note"></p>
+      <div id="bench"></div>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="p.method"></h2><span class="tiny" data-k="p.method.sub"></span></div>
+      <div class="grid2">
+        <div class="card">
+          <span class="eyebrow" data-k="p.rules.k"></span>
+          <ul class="small" style="margin:10px 0 0;padding-left:18px" data-k="p.rules.li"></ul>
+        </div>
+        <div class="card">
+          <span class="eyebrow" data-k="p.bans.k"></span>
+          <ul class="small" style="margin:10px 0 0;padding-left:18px" data-k="p.bans.li"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="p.plans"></h2><span class="tiny" data-k="p.plans.sub"></span></div>
+      <p class="tiny" style="margin:-12px 0 18px" data-k="p.plans.note"></p>
+      <div class="grid2" id="piani"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WATCHLIST ============ -->
+<section class="page" id="p-watchlist">
+  <div class="wrap">
+    <span class="eyebrow" data-k="w.eyebrow"></span>
+    <h1 style="font-size:38px;margin:14px 0 6px" data-k="w.h1"></h1>
+    <p class="lede" style="font-size:17px;max-width:70ch;color:var(--ink-2)" data-k="w.lede"></p>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="w.dossiers"></h2><span class="tiny" data-k="w.dossiers.sub"></span></div>
+      <div class="grid2" id="wldossier"></div>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="w.funnel"></h2><span class="tiny" data-k="home.asof"></span></div>
+      <div class="figs" id="funnelfigs"></div>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="w.states"></h2></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th data-k="th.state"></th><th data-k="w.th.cond"></th><th data-k="w.th.cons"></th></tr></thead>
+        <tbody id="stati"></tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ REGIME ============ -->
+<section class="page" id="p-regime">
+  <div class="wrap">
+    <span class="eyebrow" data-k="reg.eyebrow"></span>
+    <h1 style="font-size:38px;max-width:22ch;margin:14px 0 0" data-k="reg.h1"></h1>
+    <p class="lede" style="font-size:18px;max-width:68ch;color:var(--ink-2)" id="reg-why"></p>
+    <div id="reg-chain"></div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="reg.ind.h"></h2><span class="tiny" data-k="reg.ind.sub"></span></div>
+      <p class="tiny" style="margin:-12px 0 18px;max-width:78ch" data-k="reg.ind.lead"></p>
+      <div id="reg-ind"></div>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="reg.rule.h"></h2><span class="tiny" data-k="reg.rule.sub"></span></div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Regime</th><th>Condizione</th><th class="num">Margine di sicurezza</th><th class="num">Liquidità minima</th></tr></thead>
+        <tbody id="reg-tab"></tbody></table></div>
+      <p class="eyebrow" style="margin:28px 0 10px" data-k="reg.change.h"></p>
+      <ul id="reg-change" style="margin:0;padding-left:18px;max-width:76ch"></ul>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="reg.rep.h"></h2><span class="tiny" data-k="reg.rep.sub"></span></div>
+      <p class="tiny" style="margin:-12px 0 18px;max-width:78ch" data-k="reg.rep.ph"></p>
+      <div id="reg-reports" class="grid2"></div>
+    </div>
+
+    <div class="block">
+      <div class="card" style="border-left:3px solid var(--oxide)">
+        <span class="eyebrow" data-k="reg.fire.k"></span>
+        <p style="margin:10px 0 0;max-width:76ch" id="reg-fire"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTE ============ -->
+<section class="page" id="p-note">
+  <div class="wrap">
+    <span class="eyebrow" data-k="note.eyebrow"></span>
+    <h1 style="font-size:38px;max-width:22ch;margin:14px 0 0" data-k="note.h1"></h1>
+    <p class="lede" style="font-size:17px;max-width:70ch;color:var(--ink-2)" data-k="note.lede"></p>
+    <div class="grid2" style="margin-top:26px" id="note-levels"></div>
+    <div class="block"><div id="note-list"></div></div>
+  </div>
+</section>
+
+<!-- ============ NOTA SINGOLA ============ -->
+<section class="page" id="p-nota">
+  <div class="wrap"><div id="nota-detail"></div></div>
+</section>
+
+<!-- ============ PROFILO ============ -->
+<section class="page" id="p-profilo">
+  <div class="wrap">
+    <span class="eyebrow" data-k="pr.eyebrow"></span>
+    <h1 style="font-size:38px;max-width:20ch;margin:14px 0 0" data-k="pr.h1"></h1>
+    <p class="lede" style="font-size:18px;max-width:66ch;color:var(--ink-2)" data-k="pr.lede"></p>
+
+    <div class="block grid2">
+      <div class="card">
+        <span class="eyebrow" data-k="pr.path.k"></span>
+        <p class="small" style="margin:12px 0 0"><span class="placeholder">TO BE COMPLETED</span> <span data-k="pr.path.p"></span></p>
+        <p class="small muted" style="margin:12px 0 0" data-k="pr.path.note"></p>
+      </div>
+      <div class="card">
+        <span class="eyebrow" data-k="pr.want.k"></span>
+        <p class="small" style="margin:12px 0 0" data-k="pr.want.p"></p>
+        <p class="small" style="margin:12px 0 0"><span class="placeholder">EMAIL</span> · <span class="placeholder">LINKEDIN</span> · <span class="placeholder">CV PDF</span></p>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="rulehead"><h2 data-k="pr.skills"></h2><span class="tiny" data-k="pr.skills.sub"></span></div>
+      <div class="grid3" id="skills"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid2">
+      <div class="disc">
+        <span class="eyebrow" data-k="f.warnings"></span>
+        <ul style="padding-left:18px;margin:12px 0 0" data-k="f.li"></ul>
+      </div>
+      <div>
+        <span class="eyebrow" data-k="f.trace"></span>
+        <p class="small" style="margin:12px 0 0" data-k="f.traceP"></p>
+        <p class="tiny" style="margin:14px 0 0" data-k="f.updated"></p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="dati.js"></script>
+
+<script>
+
+/* ---------- Dizionario dell'interfaccia (guscio del sito) ---------- */
+const UI = {
+"brand.sub":"Equity research · value · long-only",
+"nav.home":"Sintesi",
+"nav.method":"Metodo",
+"nav.research":"Ricerca",
+"nav.decisions":"Decisioni",
+"nav.regime":"Regime",
+"nav.notes":"Note",
+"reg.eyebrow":"Modulo macro · output decisionale",
+"reg.h1":"Il regime non dice cosa comprare: dice quanto sconto pretendere",
+"reg.ind.h":"Gli otto indicatori e la loro latenza",
+"reg.ind.sub":"criteri fissati prima, non scelti dopo",
+"reg.ind.lead":"Ogni indicatore ha un ritardo strutturale proprio: un dato mensile pubblicato a metà del mese successivo descrive un mondo di sei settimane fa. La colonna “latenza” dichiara questo ritardo per costruzione, così la lettura non viene scambiata per una fotografia di oggi.",
+"reg.rule.h":"La regola di classificazione",
+"reg.rule.sub":"meccanica, applicabile da chiunque",
+"reg.change.h":"Cosa farebbe cambiare regime",
+"reg.rep.h":"Stato del mondo",
+"reg.rep.sub":"rapporto mensile · informativo, non decisionale",
+"reg.rep.ph":"⚠ Attualmente in cartella c'è un file SEGNAPOSTO di una pagina, che serve solo a verificare il download. Sostituiscilo con il rapporto reale mantenendo lo stesso nome file.",
+"reg.fire.k":"Paratia dichiarata",
+"reg.th.ind":"Indicatore","reg.th.w":"Peso","reg.th.g":"Verde","reg.th.y":"Giallo","reg.th.r":"Rosso",
+"reg.th.read":"Lettura","reg.th.ref":"Riferimento","reg.th.pub":"Pubblicato","reg.th.lag":"Latenza",
+"reg.stale":"stantio",
+"reg.blind":"<b>Zona cieca dichiarata.</b> Le soglie e le latenze sono quelle effettive del processo; le letture del mese non sono ancora riportate su questa pagina. Un indicatore senza lettura fresca viene marcato <b>stantio</b> invece di mostrare il valore vecchio come se fosse corrente — la stessa regola usata per i KPI trimestrali dei dossier.",
+"reg.regime.k":"Regime corrente","reg.o1":"Primo output","reg.o2":"Secondo output","reg.cons":"Conseguenza",
+"reg.mos":"Margine di sicurezza {v}%","reg.cash":"Liquidità minima {v}%",
+"reg.prices":"Prezzi autorizzati",
+"reg.d1":"Classificato al {v}. Il cambio richiede due letture mensili consecutive.",
+"reg.d2":"In regime neutrale sarebbe {v}%. È l'unico modo in cui il macro tocca una decisione.",
+"reg.d3":"Nessun terzo output è previsto: il modulo si ferma qui.",
+"reg.chain.note":"La catena si legge da sinistra a destra e si ricalcola meccanicamente: se il regime passa a neutrale, la soglia di Adobe si sposta da {a} a {b} senza che nessuno riapra il dossier. Il giudizio sull'azienda non cambia: cambia solo lo sconto preteso.",
+"reg.current":"corrente",
+"reg.dl":"Scarica il rapporto (PDF)",
+"note.eyebrow":"Ricerca tematica",
+"note.h1":"Note",
+"note.lede":"Nessuna cadenza dichiarata e nessuna promessa di frequenza: si pubblica quando c'è qualcosa da dimostrare. Due livelli, etichettati in modo esplicito, perché un appunto di lettura e una nota costruita su dati propri non devono sembrare la stessa cosa.",
+"note.empty.h":"Nessuna nota pubblicata",
+"note.empty.p":"La sezione è costruita e attende il primo pezzo. Ricerca testuale ed etichette tematiche si attivano da sole quando la lista supera i sei elementi: sotto quella soglia un pannello di filtri su una lista di tre voci comunicherebbe struttura senza contenuto.",
+"note.draft.h":"In lavorazione",
+"note.q":"Domanda",
+"note.search":"Cerca per titolo o abstract…",
+"note.all":"Tutte",
+"note.none":"Nessuna nota corrisponde alla ricerca.",
+"note.written":"scritta il {a} · pubblicata il {b}",
+"note.back":"← Torna alle note",
+"note.pred":"Proposizione falsificabile",
+"note.loading":"caricamento del testo…",
+"note.body.h":"Testo non disponibile",
+"note.body.p":"Il corpo di questa nota è nel file <span class=\'mono\'>note/{s}.html</span>. Aprendo il sito da disco il browser blocca la lettura dei file locali: online funziona.",
+"file.pending":"Non ancora pubblicato",
+"file.pending.p":"Si attiva da solo appena <span class=\'mono\'>{f}</span> viene messo nella stessa cartella di <span class=\'mono\'>index.html</span>.",
+"file.local":" · aprendo il sito da disco il browser non può verificarne l'esistenza in anticipo.",
+"nav.portfolio":"Portafoglio",
+"nav.watchlist":"Watchlist",
+"nav.profile":"Profilo",
+"fallback":"",
+
+"home.eyebrow":"Archivio di ricerca · aggiornato al 3 agosto 2026",
+"home.h1":"Due aziende studiate a fondo. Due volte “no”, per iscritto, con la data.",
+"home.lede":"Questo sito non documenta un track record: documenta il processo che lo precede. Il capitale è ancora interamente in liquidità, e questo è il risultato del metodo, non una sua mancanza — nessuno dei nomi analizzati ha soddisfatto il margine di sicurezza richiesto dal regime macro corrente. Ogni decisione qui sotto è datata, motivata e accompagnata da una previsione falsificabile con una scadenza di verifica.",
+
+"fig.dossiers":"Dossier integrali",
+"fig.watchlist":"Nomi in watchlist",
+"fig.queue":"Nomi in coda di analisi",
+"fig.toohard":"Nella too hard pile",
+"fig.decisions":"Decisioni a verbale",
+"fig.orders":"Ordini eseguiti",
+
+"home.theses":"Le due tesi complete",
+"home.theses.sub":"dossier integrali · Stadio 2",
+"home.why":"Perché il portafoglio è vuoto",
+"home.asof":"stato al 03/08/2026",
+"home.regime.k":"Regime macro",
+"home.regime.h":"Surriscaldamento",
+"home.regime.p":"Il modulo macro non decide mai <em>se</em> investire: fissa solo quanto sconto pretendere. Nel regime corrente il margine di sicurezza richiesto sale dal 25% al 30% e la liquidità minima al 10%.",
+"home.adbe.h":"Prezzo sopra la soglia",
+"home.adbe.p":"Qualità confermata, fair value $300, ma il prezzo è il 19,2% sopra il massimo di ingresso di $210 — e due argomenti della tesi avversaria restano senza risposta empirica fino al Q4 FY2026.",
+"home.cprt.h":"Prezzo sopra il valore",
+"home.cprt.p":"Qui non è questione di sconto: il prezzo è sopra lo stesso fair value ponderato ($22,10). IRR attesa a 5 anni 7,7%, sotto il rendimento minimo del 10%. Il dossier è più pessimista del mercato.",
+"home.read3":"Come leggere queste pagine in tre minuti",
+"home.c1.h":"Le regole scritte prima",
+"home.c1.p":"Costituzione in 11 articoli, criteri di qualità obbligatori, scala di entrata a gradini, tre sole ragioni per vendere.",
+"home.c2.h":"I dossier",
+"home.c2.p":"Due analisi integrali, undici memo rapidi, sei nomi nella too hard pile, uno scartato con blackout dodici mesi.",
+"home.c3.h":"Il registro",
+"home.c3.p":"Ogni decisione con motivazione, alternativa scartata, stato emotivo dichiarato e previsione verificabile a data.",
+
+"m.eyebrow":"Filosofia e processo",
+"m.h1":"Il metodo è scritto prima di guardare i prezzi, e non si negozia in corsa.",
+"m.lede":"Aziende di qualità a prezzo ragionevole, orizzonte cinque anni e oltre, 6-7 posizioni. Il default è non fare nulla: un anno con zero o due operazioni è un anno normale. Le regole di processo — checklist bloccante, cooling period, margine di sicurezza del regime — si modificano solo alla review annuale, mai durante una decisione.",
+"m.funnel":"Il funnel",
+"m.funnel.sub":"idea → decisione → sorveglianza",
+"m.funnel.note":"I riquadri in verde sono cancelli bloccanti: se non si superano, il processo si ferma e la cosa viene messa a verbale.",
+"m.quality":"Criteri di qualità",
+"m.quality.sub":"tutti obbligatori · 10 anni",
+"m.constraints":"Vincoli di portafoglio",
+"m.constraints.sub":"costituzione §7-§9",
+"m.ladder":"Scala di entrata e regole di uscita",
+"m.ladder.k":"Entrata a gradini",
+"m.ladder.p1":"Ogni posizione si costruisce secondo un piano scritto a freddo nel dossier, prima che il prezzo arrivi: <b>10% del capitale</b> al massimo di ingresso del regime, <b>+3%</b> nella metà bassa della banda di drawdown fisiologico, <b>+2%</b> vicino al pavimento. Peso pieno costruito: 15% al costo.",
+"m.ladder.p2":"Ogni gradino è un permesso, mai un obbligo, ed è eleggibile solo se: prezzo sotto il livello, KPI di tesi verdi, prezzo dentro la banda fisiologica, nessun trigger di invalidazione aperto, dossier valido. Sotto il pavimento la scala si ferma: non è più entrata, è re-underwriting.",
+"m.sell.k":"Le uniche tre ragioni per vendere",
+"m.sell.p1":"<b>1. Tesi rotta</b> — i KPI falliscono per due o tre trimestri consecutivi senza spiegazione accettabile.<br><b>2. Sopravvalutazione estrema</b> — prezzo sopra il 130% del fair value aggiornato.<br><b>3. Alternativa nettamente migliore</b> — solo con un divario di rendimento atteso superiore al 30%, e solo tra dossier completi.",
+"m.sell.p2":"Il segnale strutturale non è mai il prezzo: sono i margini che erodono, la guidance tagliata più volte, la quota persa, il moat attaccato.",
+"m.clause":"La clausola scomoda",
+"m.clause.p":"Alla fine del terzo anno, se l'alpha reale cumulato è significativamente negativo e il processo è stato seguito con disciplina, la conclusione prevista dalle regole è ridurre lo stock picking a favore di un ETF sull'indice. Questo paragrafo esiste perché il me stesso del futuro non possa fingere di non averlo scritto.",
+"m.clause.sub":"performance_log · Soglia di Verità"
+};
+Object.assign(UI,{
+"r.eyebrow":"Libreria di ricerca",
+"r.h1":"Tutto ciò che è stato guardato, incluso ciò che è stato rifiutato",
+"r.lede":"Il funnel produce quattro esiti, e tutti e quattro sono documentati: dossier integrale, memo rapido con soglia di risveglio, too hard pile, scarto con blackout. Le liste degli scarti valgono quanto quelle delle promozioni.",
+"r.dossiers":"Dossier integrali",
+"r.dossiers.sub":"Stadio 2 · 60-80 pagine con grafici",
+"r.memos":"Memo rapidi in watchlist",
+"r.memos.sub":"Stadio 1 · run del 01/08/2026",
+"r.memos.note":"La soglia di risveglio è il fair value grezzo centrale del memo ridotto del 30% (margine di sicurezza del regime). Un memo non assegna mai il giudizio “investibile”: quello richiede un dossier.",
+"r.toohard":"Too hard pile",
+"r.toohard.sub":"6 nomi · 22/07/2026",
+"r.toohard.note":"Non è una lista della vergogna: è la prova che il perimetro di competenza è un vincolo operativo e non una dichiarazione d'intenti.",
+"r.rejects":"Scarti con blackout",
+"r.rejects.sub":"violazione di criterio obbligatorio",
+
+"th.ticker":"Ticker",
+"th.company":"Azienda",
+"th.thesis":"Tesi in una riga",
+"th.fv":"FV centro",
+"th.wake":"Risveglio",
+"th.price":"Prezzo",
+"th.dist":"Distanza",
+"th.state":"Stato",
+"tag.waiting":"In attesa",
+"tag.monitored":"Sorvegliata",
+"tag.rejected":"Scartata",
+"tag.notinv":"Non investibile",
+"tag.wait":"Attendere",
+
+"d.eyebrow":"Registro delle decisioni",
+"d.h1":"Il registro delle decisioni",
+"d.lede":"Ogni voce contiene ciò che rende una decisione giudicabile a posteriori: il prezzo del giorno, la motivazione, l'alternativa scartata, lo stato emotivo dichiarato e soprattutto una previsione falsificabile con la sua data di verifica. Le tre voci qui sotto sono tutte decisioni di <em>non</em> agire.",
+"d.alt":"Alternativa considerata e scartata.",
+"d.emo":"Stato emotivo dichiarato.",
+"d.pred":"Previsione falsificabile",
+
+"p.eyebrow":"Portafoglio e track record",
+"p.h1":"Nessuna posizione aperta",
+"p.fig.cash":"Liquidità",
+"p.fig.inv":"Capitale investito",
+"p.fig.pos":"Posizioni aperte",
+"p.fig.trades":"Operazioni eseguite",
+"p.fig.ret":"Rendimento cumulato",
+"p.fig.alpha":"Alpha vs S&P 500 TR",
+"p.empty.h":"Il track record parte da zero, e questo è il punto",
+"p.empty.p1":"Il capitale iniziale di 10.000 EUR è interamente in liquidità. Non ci sono operazioni da mostrare perché nessun titolo analizzato ha raggiunto il prezzo che il processo richiede. Pubblicare qui una performance simulata, retrodatata o costruita su prezzi ipotetici sarebbe l'unica cosa capace di invalidare tutto il resto del sito.",
+"p.empty.p2":"La struttura di misurazione è però già definita e vincolante, e la prima riga verrà pubblicata al primo snapshot mensile dopo la prima operazione.",
+"p.wait":"Il costo dell'attesa",
+"p.wait.sub":"portafoglio vs shadow ETF · ancora 01/07/2026",
+"p.wait.note":"Non avendo posizioni, l'unico confronto onesto con il benchmark è il controfattuale: quanto avrebbe reso lo stesso capitale investito nell'indice alle stesse date. Il numero è il prezzo della disciplina, e va pubblicato anche quando è sfavorevole — soprattutto quando è sfavorevole.",
+"p.method":"Come verrà misurata la performance",
+"p.method.sub":"metodologia vincolante, definita in anticipo",
+"p.rules.k":"Regole di calcolo",
+"p.rules.li":"<li><b>Time-weighted return.</b> Ogni versamento o prelievo spezza il periodo e i sotto-rendimenti si concatenano: i flussi non sono performance.</li><li><b>Scomposizione obbligatoria.</b> Rendimento dei titoli in USD, effetto cambio EUR/USD, totale in EUR — sempre riportati separati, perché sul primo c'è controllo e sul secondo no.</li><li><b>Benchmark.</b> S&P 500 <em>total return</em>, mai il solo indice di prezzo, in doppia lettura USD ed EUR.</li><li><b>Shadow ETF.</b> Portafoglio ombra che investe gli stessi flussi alle stesse date in un ETF sull'indice: il confronto più onesto possibile.</li>",
+"p.bans.k":"Divieti dichiarati",
+"p.bans.li":"<li>Mai annualizzare periodi inferiori a dodici mesi.</li><li>Mai commentare l'alpha su finestre inferiori a dodici mesi: il tracking è mensile, il giudizio no.</li><li>Giudizio sul metodo solo su tre-cinque anni.</li><li>Nessun rendimento pubblicato senza la sua metodologia accanto.</li>",
+"p.plans":"Piani di entrata già scritti",
+"p.plans.sub":"pre-commitment · zero discrezionalità al momento",
+"p.plans.note":"I livelli, le dimensioni e le condizioni di ogni gradino sono decisi nel dossier, mesi prima che il prezzo eventualmente arrivi. È la parte del processo che protegge dal se stesso di quel giorno.",
+
+"w.eyebrow":"Sorveglianza attiva",
+"w.h1":"Watchlist e trigger di invalidazione",
+"w.lede":"Un dossier non è un documento definitivo: ha una scadenza, dei KPI con soglie numeriche e una lista di eventi che, se accadono, lo invalidano meccanicamente — senza che serva un giudizio discrezionale.",
+"w.dossiers":"Nomi a dossier",
+"w.dossiers.sub":"prezzi: chiusure 31/07/2026",
+"w.funnel":"Il funnel in numeri",
+"w.states":"Stati possibili e cosa comportano",
+"w.th.cond":"Condizione",
+"w.th.cons":"Conseguenza operativa",
+"w.kpi":"KPI di tesi",
+"w.validity":"Validità",
+"w.maxentry":"Max ingresso",
+"w.fv":"Fair value",
+"w.fig.investable":"Investibili oggi",
+"w.fig.memos":"Memo rapidi",
+"w.fig.rejected":"Scartata con blackout"
+});
+Object.assign(UI,{
+"pr.eyebrow":"Profilo",
+"pr.h1":"Chi scrive, e perché questo archivio esiste",
+"pr.lede":"Un curriculum dichiara delle competenze. Questo archivio le mostra all'opera: le stesse due settimane di lavoro su Copart che si concludono con un “no” avrebbero potuto concludersi con una raccomandazione — e la differenza è documentata, non asserita.",
+"pr.path.k":"Percorso",
+"pr.path.p":"— formazione accademica, esperienza professionale, certificazioni (CFA, ESG, altro), lingue.",
+"pr.path.note":"Nessun dato biografico è presente nei file di progetto: questa sezione resta vuota finché non viene fornita. Non è stato inventato nulla.",
+"pr.want.k":"Cosa cerco",
+"pr.want.p":"Ruoli di equity research e investment analysis in boutique, fondi e family office orientati all'analisi fondamentale e all'orizzonte lungo. Interesse per team dove la ricerca è un processo scritto e verificabile, non un supporto commerciale.",
+"pr.skills":"Competenze dimostrate in questo archivio",
+"pr.skills.sub":"ognuna verificabile in un documento pubblicato",
+"pr.proof":"Prova:",
+
+"tab.val":"Valutazione",
+"tab.qual":"Qualità del business",
+"tab.bear":"Tesi avversaria",
+"tab.kpi":"KPI e sorveglianza",
+"tab.plan":"Piano di entrata",
+"tab.doc":"Documenti",
+"memo.back":"← Torna alla libreria",
+"memo.dossierOf":"Dossier del",
+"memo.pages":"pagine",
+"memo.pagesTodo":"pagine: da inserire",
+"memo.refprice":"prezzo di riferimento",
+"memo.thesis":"Tesi",
+"memo.today":"Prezzo oggi",
+"memo.exit":"Uscita",
+"memo.exitNote":"130% del fair value",
+"memo.irr":"IRR attesa 5 anni",
+"memo.held":"Posizione detenuta",
+"memo.none":"nessuna",
+"memo.mos":"margine di sicurezza 30%",
+"memo.scen":"Tre scenari pesati",
+"memo.scen.note":"Valore atteso ponderato {EV}. Il fair value operativo si colloca tra scenario base e pessimistico: lo strumento primario è il reverse DCF, il DCF diretto è solo una verifica conservativa.",
+"memo.fv2price":"Dal fair value al prezzo autorizzato",
+"memo.mosRow":"Margine di sicurezza richiesto (regime Surriscaldamento)",
+"memo.maxRow":"Prezzo massimo di ingresso",
+"memo.mktRow":"Prezzo di mercato",
+"memo.distRow":"Distanza dal prezzo autorizzato",
+"memo.regimeNote":"Se il regime macro passa a neutrale il margine richiesto scende al 25% e il prezzo autorizzato si ricalcola meccanicamente. Il macro modula lo sconto, non il giudizio sull'azienda.",
+"memo.qualH":"Cosa regge la tesi",
+"memo.bearH":"Il caso contrario, costruito in isolamento",
+"memo.bearP":"La tesi avversaria si scrive prima di provare a confutarla, e ciò che non viene confutato resta scritto. È la parte del dossier che decide più spesso l'esito.",
+"memo.arg":"Argomento",
+"memo.kpiTh":"Indicatore",
+"memo.kpiGreen":"Soglia verde",
+"memo.kpiLast":"Ultimo stato",
+"memo.kpiRed":"Rosso",
+"memo.kpiAmber":"Giallo",
+"memo.kpiNone":"Non ancora misurato",
+"memo.prereq":"Verifiche da chiudere prima di qualsiasi ordine",
+"memo.validity":"Validità e fattore di rischio",
+"memo.factor":"Fattore dominante:",
+"memo.planNote":"Scritto nel dossier, mesi prima che il prezzo eventualmente arrivi. Al momento dell'ordine non resta alcuna discrezionalità: livelli, dimensioni e condizioni sono già decisi.",
+"memo.trigger":"Innesco",
+"memo.step1":"Gradino 1",
+"memo.step2":"Gradino 2",
+"memo.ddZones":"Zone di drawdown",
+"memo.emoNote":"Nota emotiva pre-dichiarata",
+"memo.docH":"Dossier integrale",
+"memo.docP":"Documento completo con grafici, secondo la struttura in nove capitoli del template di progetto.",
+"memo.dl":"↓ Scarica il dossier (PDF)",
+"memo.open":"Apri nel browser",
+"memo.checking":"verifica del file in corso…",
+"memo.notpub":"Dossier non ancora pubblicato",
+"memo.notpubP":"Il pulsante si attiva da solo appena il file <span class=\"mono\">{F}</span> viene messo nella stessa cartella di <span class=\"mono\">index.html</span>. Nessuna modifica al codice.",
+"memo.localP":"File atteso: <span class=\"mono\">{F}</span>. Aprendo il sito da disco il browser non consente di verificare in anticipo se il file esiste: online la verifica è automatica.",
+"memo.pubOn":"pubblicato il",
+"memo.trace":"Tracciabilità",
+"memo.versions":"Storico delle versioni",
+"memo.versionsP":"Pubblicazione {D}. Nessuna revisione successiva. Il prossimo aggiornamento è vincolato all'evento che fa decadere il dossier, non a una cadenza di calendario.",
+
+"b.anchor":"Ancora",
+"b.anchorNote":"Dichiarata una volta sola. Spostarla dopo aver visto i grafici sarebbe cherry-picking.",
+"b.capital":"Capitale confrontato",
+"b.instrument":"Strumento di confronto",
+"b.th.period":"Periodo",
+"b.th.etf":"Shadow ETF (EUR)",
+"b.th.month":"Mese",
+"b.th.cumEtf":"Cumulato ETF",
+"b.th.equity":"di cui titoli (USD)",
+"b.th.fx":"di cui cambio",
+"b.th.ptf":"Portafoglio",
+"b.th.diff":"Differenziale",
+"b.close":"chiusura",
+"b.chartTitle":"Rendimento cumulato dal",
+"b.sessions":"sedute",
+"b.monthly":"rilevazioni mensili",
+"b.legendPtf":"Portafoglio — liquidità, fermo per scelta",
+"b.source":"Fonte:",
+"b.reading":"Lettura",
+"b.month":"mese",
+"b.months":"mesi",
+"b.ofHistory":"di storia",
+"b.verdict":"Dall'ancora, lo shadow ETF ha reso <b class=\"mono\">{A}</b> e il portafoglio, interamente in liquidità, <b class=\"mono\">+0,00%</b>. Il differenziale è <b class=\"mono\">{B}</b> ",
+"b.costYes":"a favore dell'indice: è il costo dell'attesa.",
+"b.costNo":"a favore della liquidità: in questo periodo l'attesa non ha avuto un costo.",
+"b.under12":"Con meno di dodici mesi di storia il numero <b>si mostra ma non si commenta</b>: non viene annualizzato, non viene chiamato alpha e non prova nulla. Un mese favorevole non valida il metodo, esattamente come un mese sfavorevole non lo confuterebbe. Il giudizio è previsto a tre-cinque anni.",
+
+"f.warnings":"Avvertenze",
+"f.li":"<li>Questo sito è un portfolio professionale e un archivio di ricerca personale. <strong>Non costituisce consulenza finanziaria né sollecitazione all'investimento.</strong></li><li>Le valutazioni riflettono opinioni e assunzioni alla data indicata su ciascun documento e non vengono aggiornate in continuo.</li><li>I risultati passati non garantiscono risultati futuri.</li><li>Ogni analisi dichiara il prezzo di riferimento, la data e l'eventuale posizione detenuta dall'autore. Alla data corrente non è detenuta alcuna posizione su nessuno dei titoli citati.</li><li>I dati provengono da fonti primarie (10-K, 10-Q, 8-K, proxy) e da fonti terze ritenute affidabili ma non sempre verificabili in modo indipendente.</li>",
+"f.trace":"Tracciabilità",
+"f.traceP":"Ogni decisione pubblicata è versionata: la data di pubblicazione non è modificabile a posteriori. È questo che distingue un registro delle decisioni da una ricostruzione retrospettiva.",
+"f.updated":"Ultimo aggiornamento dei dati: 3 agosto 2026 · prezzi: chiusure del 31 luglio 2026 · EUR/USD 1,1535"
+});
+
+
+/* ---------- motore multilingua ---------- */
+Object.assign(UI,{
+"scale.note":"Zona verde: prezzi ai quali il processo autorizza un ordine. Prezzo del {D}, {Z} la zona.",
+"scale.in":"<b>dentro</b>",
+"scale.out":"<b>fuori</b>"
+});
+function T(k,subs){
+  let v=UI[k]; if(v==null) return "";
+  if(subs) for(const p in subs) v=v.split("{"+p+"}").join(subs[p]);
+  return v;
+}
+const VIEW=DATA;
+
+function applyUI(){
+  document.querySelectorAll("[data-k]").forEach(e=>{ e.innerHTML=T(e.dataset.k); });
+}
+
+/* =========================================================================
+   RENDER
+   ========================================================================= */
+const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const usd=n=>"$"+n.toLocaleString("it-IT",{minimumFractionDigits:n<100?2:0,maximumFractionDigits:2});
+const eur=n=>n.toLocaleString("it-IT")+" €";
+
+/* --- scala prezzo/valore : elemento firma --- */
+function scaleHTML(d){
+  const lo=Math.min(d.maxEntry,d.fv,d.price)*0.88, hi=Math.max(d.maxEntry,d.fv,d.price)*1.06;
+  const pos=v=>((v-lo)/(hi-lo)*100).toFixed(2);
+  const above=d.price>d.maxEntry;
+  return `<div class="scale"><div class="track">
+    <div class="band" style="left:0;width:${pos(d.maxEntry)}%"></div>
+    <div class="mk entry" style="left:${pos(d.maxEntry)}%"><span class="lab"><b>Max ingresso</b>${usd(d.maxEntry)}</span></div>
+    <div class="mk fv" style="left:${pos(d.fv)}%"><span class="lab"><b>Fair value</b>${usd(d.fv)}</span></div>
+    <div class="px ${above?"":"ok"}" style="left:${pos(d.price)}%"></div>
+    <div class="pxlab" style="left:${pos(d.price)}%">${usd(d.price)}</div>
+  </div></div>
+  <p class="tiny" style="margin:0">${T("scale.note",{D:d.priceDate,Z:above?T("scale.out"):T("scale.in")})}</p>`;
+}
+
+function dossierCard(d,i){
+  const c=el("div","card click");
+  c.onclick=()=>go("#/memo/"+d.ticker);
+  c.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+      <div><span class="eyebrow">${d.ticker} · ${T("memo.dossierOf")} ${d.date}</span><h3 style="margin:6px 0 0">${d.name}</h3></div>
+      <span class="tag ${d.verdictKind==="red"?"r":"a"}">${d.verdictKind==="red"?T("tag.notinv"):T("tag.wait")}</span>
+    </div>
+    <p class="small muted" style="margin:12px 0 0">${d.thesis}</p>
+    ${scaleHTML(d)}`;
+  return c;
+}
+
+function render(){
+  /* home figures */
+  $("#homefigs").innerHTML=[
+    [2,T("fig.dossiers")],[13,T("fig.watchlist")],[88,T("fig.queue")],
+    [6,T("fig.toohard")],[3,T("fig.decisions")],["0",T("fig.orders")]
+  ].map(([n,l],i)=>`<div class="fig ${i===5?"zero":""}"><span class="n">${n}</span><span class="l">${l}</span></div>`).join("");
+
+  VIEW.dossier.forEach(d=>$("#homedossier").appendChild(dossierCard(d)));
+  VIEW.dossier.forEach(d=>$("#dossierlist").appendChild(dossierCard(d)));
+
+  /* flow */
+  $("#flow").innerHTML=VIEW.funnel.map(s=>`<div class="step ${s.gate?"gate":""}"><span class="k">${s.k}</span><div class="t">${s.t}</div><div class="d">${s.d}</div></div>`).join("");
+
+  /* tables metodo */
+  $("#quality").innerHTML=VIEW.quality.map(([a,b])=>`<tr><td style="width:44%"><b>${a}</b></td><td class="muted">${b}</td></tr>`).join("");
+  $("#constraints").innerHTML=VIEW.constraints.map(([a,b])=>`<tr><td style="width:44%"><b>${a}</b></td><td class="muted">${b}</td></tr>`).join("");
+
+  /* memo table */
+  $("#memolist").innerHTML=VIEW.memo.map(m=>`<tr>
+    <td class="mono"><b>${m.t}</b></td><td>${m.n}<div class="tiny" style="margin-top:4px">${m.note}</div></td>
+    <td class="muted small" style="max-width:280px">${m.th}</td>
+    <td class="num">${m.fvr}</td><td class="num"><b>${usd(m.w)}</b></td><td class="num">${usd(m.p)}</td>
+    <td class="num">${m.d}</td><td><span class="tag">${T("tag.waiting")}</span></td></tr>`).join("");
+
+  /* too hard + scarti */
+  $("#toohard").innerHTML=VIEW.tooHard.map(x=>`<tr><td class="mono" style="width:70px"><b>${x.t}</b></td><td>${x.n}<div class="tiny" style="margin-top:3px">${x.why}</div></td></tr>`).join("");
+  $("#scarti").innerHTML=VIEW.scarti.map(s=>`<div class="card" style="border-left:3px solid var(--oxide)">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><span class="eyebrow">${s.t} · ${s.date}</span><span class="tag r">${T("tag.rejected")}</span></div>
+      <h3 style="margin:8px 0 4px">${s.n}</h3><p class="tiny" style="margin:0 0 10px">${s.type}</p>
+      <p class="small" style="margin:0 0 10px">${s.why}</p>
+      <p class="small muted" style="margin:0 0 10px">${s.fair}</p>
+      <p class="tiny" style="margin:0"><b>${s.blackout}</b></p></div>`).join("");
+
+  /* ledger */
+  $("#ledger").innerHTML=VIEW.decisions.map(d=>`<div class="entry ${d.kind}">
+      <span class="date">${d.date}</span>
+      <h3>${d.ticker} — ${d.action}</h3>
+      <p class="mono tiny" style="margin:0 0 12px">${d.price}</p>
+      <p style="margin:0 0 10px;max-width:74ch">${d.why}</p>
+      <p class="small muted" style="margin:0 0 8px;max-width:74ch"><b>${T("d.alt")}</b> ${d.alt}</p>
+      <p class="small muted" style="margin:0;max-width:74ch"><b>${T("d.emo")}</b> ${d.emo}</p>
+      <div class="pred"><div class="h"><span>${T("d.pred")}</span><span>${d.predDate}</span></div><p>${d.pred}</p></div>
+    </div>`).join("");
+
+  /* portafoglio */
+  $("#pffigs").innerHTML=[
+    [eur(VIEW.capital.cash),T("p.fig.cash")],["0 €",T("p.fig.inv")],["0",T("p.fig.pos")],
+    ["0",T("p.fig.trades")],["—",T("p.fig.ret")],["—",T("p.fig.alpha")]
+  ].map(([n,l])=>`<div class="fig"><span class="n" style="font-size:22px">${n}</span><span class="l">${l}</span></div>`).join("");
+
+  $("#piani").innerHTML=VIEW.dossier.map(d=>`<div class="card">
+      <span class="eyebrow">${d.ticker} · ${T("tab.plan")}</span>
+      <h3 style="margin:6px 0 12px">${d.name}</h3>
+      <p class="small" style="margin:0 0 8px"><b>${T("memo.trigger")}.</b> ${d.plan.trigger}</p>
+      <p class="small" style="margin:0 0 8px">${d.plan.t1}</p>
+      <p class="small" style="margin:0 0 8px">${d.plan.t2}</p>
+      <p class="small muted" style="margin:0 0 8px">${d.plan.dd}</p>
+      <p class="tiny" style="margin:0">${d.plan.note}</p></div>`).join("");
+
+  /* watchlist */
+  $("#wldossier").innerHTML=VIEW.dossier.map(d=>`<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
+        <div><span class="eyebrow">${d.ticker}</span><h3 style="margin:6px 0 0">${d.name}</h3></div>
+        <span class="tag">${T("tag.monitored")}</span></div>
+      <dl class="kv" style="margin:14px 0 0">
+        <dt>${T("th.price")}</dt><dd>${usd(d.price)} <span class="tiny">(${d.priceDate})</span></dd>
+        <dt>${T("w.maxentry")}</dt><dd>${usd(d.maxEntry)}</dd>
+        <dt>${T("w.fv")}</dt><dd>${usd(d.fv)}</dd>
+        <dt>${T("w.validity")}</dt><dd style="font-family:var(--serif);font-size:14px">${d.validity}</dd>
+      </dl>
+      <p class="eyebrow" style="margin:18px 0 8px">${T("w.kpi")}</p>
+      ${d.kpi.map(k=>`<div style="display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--rule-soft);padding:7px 0;font-size:14px"><span>${k.k}</span><span class="mono tiny" style="white-space:nowrap">${k.t} <span class="tag ${k.s==="red"?"r":k.s==="amber"?"a":""}" style="margin-left:6px">${k.s==="red"?T("memo.kpiRed"):k.s==="amber"?T("memo.kpiAmber"):"n.d."}</span></span></div>`).join("")}
+    </div>`).join("");
+
+  $("#funnelfigs").innerHTML=[[88,T("fig.queue")],[11,T("w.fig.memos")],[2,T("fig.dossiers")],[6,T("r.toohard")],[1,T("w.fig.rejected")],[0,T("w.fig.investable")]]
+    .map(([n,l],i)=>`<div class="fig ${i===5?"zero":""}"><span class="n">${n}</span><span class="l">${l}</span></div>`).join("");
+
+  $("#stati").innerHTML=VIEW.stati.map(([a,b,c])=>`<tr><td><b>${a}</b></td><td class="muted">${b}</td><td class="muted">${c}</td></tr>`).join("");
+
+  /* skills */
+  renderBench();
+  renderRegime();
+  renderNote();
+
+  $("#skills").innerHTML=VIEW.skills.map(([t,d,p])=>`<div class="card"><h3 style="font-size:17px">${t}</h3><p class="small muted" style="margin:8px 0 10px">${d}</p><p class="tiny" style="margin:0;border-top:1px solid var(--rule-soft);padding-top:8px"><b>${T("pr.proof")}</b> ${p}</p></div>`).join("");
+}
+
+
+/* --- confronto vs benchmark (shadow ETF) --- */
+function renderBench(){
+  const b=VIEW.benchmark, host=$("#bench"); if(!host) return;
+  const pct=n=>(n>=0?"+":"−")+Math.abs(n*100).toFixed(2).replace(".",",")+"%";
+  const meta=`<div class="grid3" style="margin-bottom:22px">
+      <div class="card"><span class="eyebrow">${T("b.anchor")}</span><p class="mono" style="margin:8px 0 0;font-size:18px">${b.anchorLabel}</p><p class="tiny" style="margin:6px 0 0">${T("b.anchorNote")}</p></div>
+      <div class="card"><span class="eyebrow">${T("b.capital")}</span><p class="mono" style="margin:8px 0 0;font-size:18px">${b.capital.toLocaleString("it-IT")} €</p><p class="tiny" style="margin:6px 0 0">${b.cashNote}</p></div>
+      <div class="card"><span class="eyebrow">${T("b.instrument")}</span><p style="margin:8px 0 0;font-size:15px">${b.instrument.name}</p><p class="tiny mono" style="margin:6px 0 0">${b.instrument.ticker} · ${b.instrument.isin} · ${b.instrument.ccy}</p></div>
+    </div>`;
+
+  const rows=b.series.filter(r=>r.nav!=null);
+  if(b.anchorNav==null || rows.length===0){
+    host.innerHTML=meta+`<div class="empty">
+      <h3>Prima rilevazione in attesa di due input</h3>
+      <p>Il modulo è costruito e calcola da solo appena i valori sono presenti. Restano da rilevare, da un'unica fonte dichiarata e mantenuta invariata per tutta la serie:</p>
+      <ul class="small" style="margin:0 0 12px;padding-left:18px">${b.pending.map(p=>`<li>${p}</li>`).join("")}</ul>
+      <p class="tiny" style="margin:0">Zona cieca dichiarata, non nascosta: finché i due prezzi non sono rilevati alla loro data di chiusura, qui non compare alcun numero.</p></div>`;
+    return;
+  }
+
+  const cum=r=>r.nav/b.anchorNav-1;
+  const last=rows[rows.length-1];
+  const months=rows.length;
+
+  const table=`<div style="overflow-x:auto"><table>
+    <thead><tr><th>${T("b.th.period")}</th><th class="num">${T("b.th.etf")}</th><th class="num">${T("b.th.month")}</th><th class="num">${T("b.th.cumEtf")}</th><th class="num">${T("b.th.equity")}</th><th class="num">${T("b.th.fx")}</th><th class="num">${T("b.th.ptf")}</th><th class="num">${T("b.th.diff")}</th></tr></thead>
+    <tbody>${rows.map((r,i)=>{
+      const prev=i===0?b.anchorNav:rows[i-1].nav;
+      return `<tr><td>${r.label}<div class="tiny">${T("b.close")} ${r.date}</div></td>
+        <td class="num">${r.nav.toLocaleString("it-IT",{minimumFractionDigits:2,maximumFractionDigits:2})}</td>
+        <td class="num">${pct(r.nav/prev-1)}</td>
+        <td class="num">${pct(cum(r))}</td>
+        <td class="num">${r.spx?pct(r.spx/b.anchorSpx-1):"—"}</td>
+        <td class="num">${r.spx?pct((r.nav/b.anchorNav)/(r.spx/b.anchorSpx)-1):"—"}</td>
+        <td class="num">+0,00%</td>
+        <td class="num" style="color:${cum(r)>0?"var(--oxide)":"var(--green)"}"><b>${pct(-cum(r))}</b></td></tr>`;
+    }).join("")}</tbody></table></div>`;
+
+  /* grafico giornaliero: benchmark che si muove contro portafoglio fermo */
+  const dd=(b.daily&&b.daily.length>2)?b.daily:null;
+  const P2=dd?dd.map(p=>({d:p.d,v:p.v/b.anchorNav-1})):[{d:b.anchorLabel,v:0}].concat(rows.map(r=>({d:r.date,v:cum(r)})));
+  const CW=720,CH=290,PL=52,PR=18,PT=18,PB=34;
+  const vs=P2.map(p=>p.v).concat([0]);
+  const lo0=Math.min(...vs), hi0=Math.max(...vs), sp=(hi0-lo0)||0.01;
+  const lo=lo0-sp*0.18, hi=hi0+sp*0.18;
+  const X=i=>PL+(i/(P2.length-1))*(CW-PL-PR);
+  const Y=v=>PT+(1-(v-lo)/(hi-lo))*(CH-PT-PB);
+  const path=P2.map((p,i)=>`${i?"L":"M"}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(" ");
+  const areaFill=`${path} L${X(P2.length-1).toFixed(1)},${Y(0).toFixed(1)} L${X(0).toFixed(1)},${Y(0).toFixed(1)} Z`;
+  const ticks=[hi0,0,lo0].filter((t,i,a)=>a.indexOf(t)===i);
+  const lastP=P2[P2.length-1];
+  const xi=[0,Math.floor((P2.length-1)/2),P2.length-1];
+
+  const chart=`<div class="card" style="margin-top:22px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap">
+      <span class="eyebrow">${T("b.chartTitle")} ${b.anchorLabel}</span>
+      <span class="tiny mono">${dd?P2.length+" "+T("b.sessions"):T("b.monthly")} · %</span>
+    </div>
+    <svg viewBox="0 0 ${CW} ${CH}" style="width:100%;height:auto;margin-top:12px" role="img"
+      aria-label="Rendimento cumulato: lo shadow ETF si muove, il portafoglio resta fermo a zero perché interamente in liquidità">
+      ${ticks.map(t=>`<line x1="${PL}" y1="${Y(t).toFixed(1)}" x2="${CW-PR}" y2="${Y(t).toFixed(1)}" stroke="var(--rule-soft)" stroke-width="1"/>
+        <text x="${PL-8}" y="${(Y(t)+3.5).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="10.5" fill="var(--ink-3)">${(t>=0?"+":"−")+Math.abs(t*100).toFixed(2).replace(".",",")}%</text>`).join("")}
+      <path d="${areaFill}" fill="var(--rule-soft)" opacity=".55"/>
+      <line x1="${PL}" y1="${Y(0).toFixed(1)}" x2="${CW-PR}" y2="${Y(0).toFixed(1)}" stroke="var(--green)" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="${X(P2.length-1).toFixed(1)}" cy="${Y(lastP.v).toFixed(1)}" r="4" fill="var(--ink)"/>
+      <text x="${(X(P2.length-1)-8).toFixed(1)}" y="${(Y(lastP.v)-10).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="11.5" font-weight="500" fill="var(--ink)">${pct(lastP.v)}</text>
+      <text x="${(CW-PR).toFixed(1)}" y="${(Y(0)-9).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono" font-size="11.5" font-weight="500" fill="var(--green)">+0,00%</text>
+      ${xi.map(i=>`<text x="${X(i).toFixed(1)}" y="${CH-12}" text-anchor="${i===0?"start":i===P2.length-1?"end":"middle"}" font-family="IBM Plex Mono" font-size="10.5" fill="var(--ink-3)">${P2[i].d}</text>`).join("")}
+    </svg>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:10px">
+      <span class="tiny"><svg width="22" height="8" style="vertical-align:middle"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--ink)" stroke-width="2"/></svg> Shadow ETF (${b.instrument.ticker})</span>
+      <span class="tiny"><svg width="22" height="8" style="vertical-align:middle"><line x1="0" y1="4" x2="22" y2="4" stroke="var(--green)" stroke-width="2" stroke-dasharray="5 4"/></svg> ${T("b.legendPtf")}</span>
+    </div>
+    <p class="tiny" style="margin:8px 0 0">${T("b.source")} ${b.source}</p>
+  </div>`;
+
+  const verdict=`<div class="card" style="margin-top:22px;border-left:3px solid var(--ink)">
+    <span class="eyebrow">${T("b.reading")} — ${months} ${months===1?T("b.month"):T("b.months")} ${T("b.ofHistory")}</span>
+    <p style="margin:10px 0 0;max-width:72ch">${T("b.verdict",{A:pct(cum(last)),B:pct(-cum(last))})}${cum(last)>0?T("b.costYes"):T("b.costNo")}</p>
+    ${months<12?`<p class="small muted" style="margin:12px 0 0;max-width:72ch">${T("b.under12")}</p>`:``}
+    ${b.note?`<p class="tiny" style="margin:12px 0 0;max-width:78ch">${b.note}</p>`:``}
+  </div>`;
+
+  host.innerHTML=meta+table+chart+verdict;
+}
+
+
+/* --- disponibilità del PDF: il file va semplicemente messo nella stessa cartella --- */
+async function mountPdf(d){
+  const host=$("#pdf-"+d.ticker); if(!host) return;
+  const f=d.pdf;
+  if(!f){ host.innerHTML=`<span class="placeholder">nome file non dichiarato</span>`; return; }
+  const wait=`<p class="tiny mono" style="margin:0">${T("memo.checking")}</p>`;
+  host.innerHTML=wait;
+  let state="unknown";
+  try{ const r=await fetch(f,{method:"HEAD"}); state=r.ok?"ok":"missing"; }
+  catch(e){ state="unknown"; }
+
+  if(state==="ok"){
+    host.innerHTML=`<a class="btn" href="${f}" download>${T("memo.dl")}</a>
+      <a class="btn ghost" href="${f}" target="_blank" rel="noopener" style="margin-left:8px">${T("memo.open")}</a>
+      <p class="tiny" style="margin:12px 0 0">${T("memo.pubOn")} ${d.date} · <span class="mono">${f}</span> · ${T("memo.refprice")} ${usd(d.refPrice)} (${d.refPriceDate}).</p>`;
+  } else if(state==="missing"){
+    host.innerHTML=`<span class="btn" aria-disabled="true">${T("memo.notpub")}</span>
+      <p class="tiny" style="margin:12px 0 0">${T("memo.notpubP",{F:f})}</p>`;
+  } else {
+    host.innerHTML=`<a class="btn" href="${f}" download>${T("memo.dl")}</a>
+      <p class="tiny" style="margin:12px 0 0">${T("memo.localP",{F:f})}</p>`;
+  }
+}
+
+/* --- memo detail --- */
+function renderMemo(tk){
+  const d=VIEW.dossier.find(x=>x.ticker===tk); if(!d) return go("#/ricerca");
+  const wmax=Math.max(...d.scenarios.map(s=>s.v));
+  $("#memodetail").innerHTML=`
+  <button class="back" onclick="go('#/ricerca')">${T("memo.back")}</button>
+  <div class="memohead">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+      <div>
+        <span class="eyebrow">${d.ticker} · ${d.sector} · ${d.country}</span>
+        <h1 style="font-size:40px;margin:8px 0 0">${d.name}</h1>
+        <p class="tiny" style="margin:8px 0 0">${T("memo.dossierOf")} ${d.date} — ${d.order}${d.pages?` · ${d.pages} ${T("memo.pages")}`:` · <span class="placeholder">${T("memo.pagesTodo")}</span>`} · ${T("memo.refprice")} ${usd(d.refPrice)} · ${d.refPriceDate}</p>
+      </div>
+      <span class="stamp ${d.verdictKind}">${d.verdict}</span>
+    </div>
+    ${scaleHTML(d)}
+  </div>
+
+  <div class="grid2">
+    <div>
+      <span class="eyebrow">${T("memo.thesis")}</span>
+      <p style="margin:10px 0 0;max-width:60ch">${d.thesis}</p>
+    </div>
+    <div>
+      <dl class="kv">
+        <dt>${T("w.fv")}</dt><dd>${usd(d.fv)}</dd>
+        <dt>${T("w.maxentry")}</dt><dd>${usd(d.maxEntry)} · ${T("memo.mos")}</dd>
+        <dt>${T("memo.today")}</dt><dd>${usd(d.price)} (${d.priceDate})</dd>
+        <dt>${T("memo.exit")}</dt><dd>${usd(d.exit)} · ${T("memo.exitNote")}</dd>
+        <dt>${T("memo.irr")}</dt><dd>${d.irr}</dd>
+        <dt>${T("memo.held")}</dt><dd>${T("memo.none")}</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="on" data-t="val">${T("tab.val")}</button>
+    <button data-t="qual">${T("tab.qual")}</button>
+    <button data-t="bear">${T("tab.bear")}</button>
+    <button data-t="kpi">${T("tab.kpi")}</button>
+    <button data-t="plan">${T("tab.plan")}</button>
+    <button data-t="doc">${T("tab.doc")}</button>
+  </div>
+
+  <div class="tabpane on" data-p="val">
+    <div class="grid2">
+      <div>
+        <span class="eyebrow">${T("memo.scen")}</span>
+        <div class="scen">${d.scenarios.map(s=>`<div class="scenrow"><span>${s.k}</span><div class="scenbar"><i style="width:${(s.v/wmax*100).toFixed(1)}%"></i></div><span class="w">${usd(s.v)} · ${(s.w*100)}%</span></div>`).join("")}</div>
+        <p class="tiny" style="margin:14px 0 0">${T("memo.scen.note",{EV:usd(d.ev)})}</p>
+      </div>
+      <div>
+        <span class="eyebrow">${T("memo.fv2price")}</span>
+        <table style="margin-top:10px"><tbody>
+          <tr><td>${T("w.fv")}</td><td class="num"><b>${usd(d.fv)}</b></td></tr>
+          <tr><td>${T("memo.mosRow")}</td><td class="num">−30%</td></tr>
+          <tr><td><b>${T("memo.maxRow")}</b></td><td class="num"><b>${usd(d.maxEntry)}</b></td></tr>
+          <tr><td>${T("memo.mktRow")} (${d.priceDate})</td><td class="num">${usd(d.price)}</td></tr>
+          <tr><td>${T("memo.distRow")}</td><td class="num" style="color:var(--oxide)"><b>+${((d.price/d.maxEntry-1)*100).toFixed(1)}%</b></td></tr>
+        </tbody></table>
+        <p class="tiny" style="margin:14px 0 0">${T("memo.regimeNote")}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabpane" data-p="qual">
+    <span class="eyebrow">${T("memo.qualH")}</span>
+    <ul style="margin:12px 0 0;padding-left:18px;max-width:70ch">${d.quality.map(q=>`<li style="margin-bottom:6px">${q}</li>`).join("")}</ul>
+  </div>
+
+  <div class="tabpane" data-p="bear">
+    <span class="eyebrow">${T("memo.bearH")}</span>
+    <p class="small muted" style="margin:10px 0 16px;max-width:70ch">${T("memo.bearP")}</p>
+    ${d.bear.map((b,i)=>`<div class="card" style="border-left:3px solid var(--oxide);margin-bottom:12px"><span class="mono tiny">${T("memo.arg")} ${i+1}</span><p style="margin:6px 0 0;font-size:15.5px">${b}</p></div>`).join("")}
+  </div>
+
+  <div class="tabpane" data-p="kpi">
+    <span class="eyebrow">${T("w.kpi")}</span>
+    <table style="margin:10px 0 0"><thead><tr><th>${T("memo.kpiTh")}</th><th>${T("memo.kpiGreen")}</th><th>${T("memo.kpiLast")}</th></tr></thead><tbody>
+      ${d.kpi.map(k=>`<tr><td>${k.k}</td><td class="mono">${k.t}</td><td><span class="tag ${k.s==="red"?"r":k.s==="amber"?"a":""}">${k.s==="red"?T("memo.kpiRed"):k.s==="amber"?T("memo.kpiAmber"):T("memo.kpiNone")}</span></td></tr>`).join("")}
+    </tbody></table>
+    <p class="eyebrow" style="margin:26px 0 10px">${T("memo.prereq")}</p>
+    <ul style="margin:0;padding-left:18px;max-width:70ch">${d.prereq.map(p=>`<li style="margin-bottom:6px">${p}</li>`).join("")}</ul>
+    <p class="eyebrow" style="margin:26px 0 10px">${T("memo.validity")}</p>
+    <p class="small" style="margin:0 0 6px;max-width:70ch">${d.validity}</p>
+    <p class="small muted" style="margin:0;max-width:70ch">${T("memo.factor")} ${d.cluster}</p>
+  </div>
+
+  <div class="tabpane" data-p="plan">
+    <p class="small muted" style="margin:0 0 14px;max-width:70ch">${T("memo.planNote")}</p>
+    <table><tbody>
+      <tr><td style="width:34%"><b>${T("memo.trigger")}</b></td><td>${d.plan.trigger}</td></tr>
+      <tr><td><b>${T("memo.step1")}</b></td><td>${d.plan.t1}</td></tr>
+      <tr><td><b>${T("memo.step2")}</b></td><td>${d.plan.t2}</td></tr>
+      <tr><td><b>${T("memo.ddZones")}</b></td><td>${d.plan.dd}</td></tr>
+      <tr><td><b>${T("memo.emoNote")}</b></td><td>${d.plan.note}</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="tabpane" data-p="doc">
+    <div class="grid2">
+      <div class="card"><span class="eyebrow">${T("memo.docH")}</span><h3 style="margin:6px 0 8px">${d.ticker} — ${d.date}</h3>
+        <p class="small muted" style="margin:0 0 14px">${T("memo.docP")}${d.pages?` ${d.pages} ${T("memo.pages")}.`:``}</p>
+        <div id="pdf-${d.ticker}"></div></div>
+      <div class="card"><span class="eyebrow">${T("memo.trace")}</span><h3 style="margin:6px 0 8px">${T("memo.versions")}</h3>
+        <p class="small muted" style="margin:0 0 12px">${T("memo.versionsP",{D:d.date})}</p>
+        <p class="tiny" style="margin:0">${d.validity}</p></div>
+    </div>
+  </div>`;
+
+  mountPdf(d);
+
+  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("on"));
+    document.querySelectorAll(".tabpane").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); document.querySelector(`.tabpane[data-p="${b.dataset.t}"]`).classList.add("on");
+  });
+}
+
+
+/* --- pagina Regime --- */
+function renderRegime(){
+  const m=VIEW.macro, c=m.consequences;
+  $("#reg-chain").innerHTML=`<div class="flow" style="margin-top:30px">
+    <div class="step gate"><span class="k">${T("reg.regime.k")}</span><div class="t">${m.regime}</div><div class="d">${T("reg.d1",{v:m.since})}</div></div>
+    <div class="step"><span class="k">${T("reg.o1")}</span><div class="t">${T("reg.mos",{v:m.mos*100})}</div><div class="d">${T("reg.d2",{v:m.mosNeutral*100})}</div></div>
+    <div class="step"><span class="k">${T("reg.o2")}</span><div class="t">${T("reg.cash",{v:m.cash*100})}</div><div class="d">${T("reg.d3")}</div></div>
+    <div class="step"><span class="k">${T("reg.cons")}</span><div class="t">${T("reg.prices")}</div><div class="d">${c.map(x=>`${x.t} ${usd(x.now)} <span style="color:var(--ink-3)">(${usd(x.neutral)})</span>`).join(" · ")}</div></div>
+  </div>
+  <p class="tiny" style="margin:14px 0 0;max-width:78ch">${T("reg.chain.note",{a:usd(c[0].now),b:usd(c[0].neutral)})}</p>`;
+
+  const has=m.indicators.some(i=>i.value!=null);
+  $("#reg-ind").innerHTML=`<div style="overflow-x:auto"><table>
+    <thead><tr><th>${T("reg.th.ind")}</th><th>${T("reg.th.w")}</th><th class="num">${T("reg.th.g")}</th><th class="num">${T("reg.th.y")}</th><th class="num">${T("reg.th.r")}</th><th class="num">${T("reg.th.read")}</th><th>${T("reg.th.ref")}</th><th>${T("reg.th.pub")}</th><th>${T("reg.th.lag")}</th></tr></thead>
+    <tbody>${m.indicators.map(i=>`<tr>
+      <td><b>${i.name}</b><div class="tiny" style="margin-top:3px">${i.src}</div></td>
+      <td><span class="tag">${i.kind}</span></td>
+      <td class="num">${i.g}</td><td class="num">${i.y}</td><td class="num">${i.r}</td>
+      <td class="num">${i.value!=null?`<b>${i.value}</b>`:`<span class="tag a">${T("reg.stale")}</span>`}</td>
+      <td class="mono tiny">${i.ref||"—"}</td><td class="mono tiny">${i.pub||"—"}</td>
+      <td class="tiny" style="max-width:210px">${i.lag}</td></tr>`).join("")}</tbody></table></div>
+    ${has?``:`<p class="tiny" style="margin:14px 0 0;max-width:78ch">${T("reg.blind")}</p>`}`;
+
+  $("#reg-tab").innerHTML=m.table.map(r=>`<tr${r[0]===m.regime?' style="background:var(--green-soft)"':''}><td><b>${r[0]}</b>${r[0]===m.regime?` <span class="tag g">${T("reg.current")}</span>`:''}</td><td class="muted">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td></tr>`).join("");
+  $("#reg-change").innerHTML=m.change.map(x=>`<li style="margin-bottom:8px">${x}</li>`).join("");
+  $("#reg-fire").innerHTML=m.firewall;
+  $("#reg-reports").innerHTML=m.reports.map((r,i)=>`<div class="card"><span class="eyebrow">${T("reg.rep.h")} · ${r.label}</span><p class="small muted" style="margin:10px 0 14px">${r.note}</p><div id="sdm-${i}"></div></div>`).join("");
+  m.reports.forEach((r,i)=>mountFile("#sdm-"+i,r.file,T("reg.dl")));
+}
+
+/* --- disponibilità di un file nella cartella --- */
+async function mountFile(sel,f,label){
+  const host=$(sel); if(!host||!f) return;
+  host.innerHTML=`<p class="tiny mono" style="margin:0">…</p>`;
+  let st="unknown";
+  try{ const r=await fetch(f,{method:"HEAD"}); st=r.ok?"ok":"missing"; }catch(e){ st="unknown"; }
+  host.innerHTML = st==="missing"
+    ? `<span class="btn" aria-disabled="true">${T("file.pending")}</span><p class="tiny" style="margin:12px 0 0">${T("file.pending.p",{f:f})}</p>`
+    : `<a class="btn" href="${f}" download>↓ ${label}</a><p class="tiny" style="margin:12px 0 0"><span class="mono">${f}</span>${st==="unknown"?T("file.local"):""}</p>`;
+}
+
+/* --- pagina Note --- */
+function renderNote(){
+  const N=VIEW.notes, L2=N.levels, items=N.items||[];
+  $("#note-levels").innerHTML=Object.keys(L2).map(k=>`<div class="card"><span class="eyebrow">${L2[k].label}</span><p class="small muted" style="margin:10px 0 0">${L2[k].desc}</p></div>`).join("");
+
+  if(!items.length){
+    $("#note-list").innerHTML=`<div class="empty"><h3>${T("note.empty.h")}</h3><p>${T("note.empty.p")}</p>
+      ${(N.drafts||[]).length?`<p class="eyebrow" style="margin:22px 0 10px">${T("note.draft.h")}</p>`+N.drafts.map(d=>`<div class="card" style="border-left:3px solid var(--rule)"><span class="tag">${L2[d.level].label}</span><h3 style="font-size:18px;margin:10px 0 6px">${d.title}</h3><p class="small muted" style="margin:0 0 8px"><b>${T("note.q")}:</b> ${d.q}</p><p class="tiny" style="margin:0">${d.status}</p></div>`).join(""):``}</div>`;
+    return;
+  }
+
+  const tools=items.length>=6, tags=[...new Set(items.flatMap(i=>i.tags||[]))];
+  $("#note-list").innerHTML=`${tools?`<div class="card" style="margin-bottom:22px">
+      <input id="note-q" type="search" placeholder="${T("note.search")}" style="width:100%;font-family:var(--serif);font-size:16px;padding:10px 12px;border:1px solid var(--rule);background:var(--paper)">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px" id="note-tags"><button class="tag on" data-t="">${T("note.all")}</button>${tags.map(t=>`<button class="tag" data-t="${t}">${t}</button>`).join("")}</div></div>`:``}<div id="note-rows"></div>`;
+
+  const draw=(q="",tag="")=>{
+    const f=items.filter(i=>(!tag||(i.tags||[]).includes(tag))&&(!q||(i.title+" "+i.abstract).toLowerCase().includes(q.toLowerCase())));
+    $("#note-rows").innerHTML=f.length?f.map(i=>`<div class="card click" onclick="go('#/nota/${i.slug}')" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><span class="tag ${i.level==="ricerca"?"g":""}">${L2[i.level].label}</span><span class="tiny mono">${T("note.written",{a:i.written,b:i.published})}</span></div>
+      <h3 style="margin:10px 0 6px">${i.title}</h3><p class="small muted" style="margin:0">${i.abstract}</p></div>`).join("")
+      :`<p class="muted">${T("note.none")}</p>`;
+  };
+  draw();
+  if(tools){ let tag="";
+    $("#note-q").oninput=e=>draw(e.target.value,tag);
+    document.querySelectorAll("#note-tags button").forEach(b=>b.onclick=()=>{
+      document.querySelectorAll("#note-tags button").forEach(x=>x.classList.remove("on"));
+      b.classList.add("on"); tag=b.dataset.t; draw($("#note-q").value,tag); });
+  }
+}
+
+/* --- nota singola: il corpo sta in un file separato, mai riscritto --- */
+async function renderNota(slug){
+  const N=VIEW.notes, i=(N.items||[]).find(x=>x.slug===slug); if(!i) return go("#/note");
+  $("#nota-detail").innerHTML=`<button class="back" onclick="go('#/note')">${T("note.back")}</button>
+    <div class="memohead"><span class="tag ${i.level==="ricerca"?"g":""}">${N.levels[i.level].label}</span>
+      <h1 style="font-size:38px;margin:12px 0 0;max-width:24ch">${i.title}</h1>
+      <p class="tiny mono" style="margin:12px 0 0">${T("note.written",{a:i.written,b:i.published})}${i.tags?" · "+i.tags.join(" · "):""}</p>
+      <p class="lede" style="font-size:17px;max-width:66ch;color:var(--ink-2)">${i.abstract}</p></div>
+    ${i.pred?`<div class="pred" style="margin-bottom:26px"><div class="h"><span>${T("note.pred")}</span><span>${i.predDate}</span></div><p>${i.pred}</p></div>`:``}
+    <div id="nota-body"><p class="tiny mono">${T("note.loading")}</p></div>`;
+  try{ const r=await fetch("note/"+slug+".html"); if(!r.ok) throw 0; $("#nota-body").innerHTML=await r.text(); }
+  catch(e){ $("#nota-body").innerHTML=`<div class="empty"><h3>${T("note.body.h")}</h3><p>${T("note.body.p",{s:slug})}</p></div>`; }
+}
+
+/* --- router --- */
+function go(h){ location.hash=h; }
+function route(){
+  const h=location.hash||"#/";
+  const map={"#/":"home","#/metodo":"metodo","#/ricerca":"ricerca","#/decisioni":"decisioni","#/portafoglio":"portafoglio","#/watchlist":"watchlist","#/regime":"regime","#/note":"note","#/profilo":"profilo"};
+  let id;
+  if(h.startsWith("#/memo/")){ id="memo"; renderMemo(h.split("/")[2]); }
+  else if(h.startsWith("#/nota/")){ id="nota"; renderNota(h.split("/")[2]); }
+  else { id=map[h]||"home"; }
+  document.querySelectorAll("section.page").forEach(s=>s.classList.remove("on"));
+  $("#p-"+id).classList.add("on");
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===h||(id==="memo"&&a.getAttribute("href")==="#/ricerca")||(id==="nota"&&a.getAttribute("href")==="#/note")));
+  window.scrollTo({top:0,behavior:"instant"});
+}
+window.addEventListener("hashchange",route);
+applyUI(); render(); route();
+</script>
+</body>
+</html>
